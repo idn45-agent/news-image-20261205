@@ -193,9 +193,9 @@ for i, (label, head, fact, col, icon) in enumerate(PANELS):
     fl = FB(18)
     assert tw(label, fl) <= PW - 112, f"panel label meluber: {label}"
     d.text((px + 108, py + 15), label, font=fl, fill=col)
-    fh2 = FB(27)
+    fh2 = FB(28)
     hlines = wrap(head, fh2, PW - 16, 2, f"panel {i} headline")
-    y = draw_lines(px + 8, py + 45, hlines, fh2, INK, 28)
+    y = draw_lines(px + 8, py + 45, hlines, fh2, INK, 29)
     ff2 = FR(20)
     flines = wrap(fact, ff2, PW - 16, 2, f"panel {i} fact")
     yend = draw_lines(px + 8, y + 1, flines, ff2, (45, 52, 70), 21)
@@ -213,8 +213,8 @@ BRIEFS = [
     ("DOHA · MI6:", "600,000+ Russian troops killed, MI6 chief says; 1.6m casualties."),
     ("PAPUA:", "64 dead, 11,100+ displaced after riots, police say."),
     ("MERCOSUR:", "Lula warns Brazil may strike own trade deals."),
-    ("MARKETS:", "Nvidia -7.8%; S&P 500 -1.47% to 7,297, Nasdaq -2.37%."),
-    ("US JOBS:", "Payrolls -6,000 vs ~90,000 expected; jobless 4.0%."),
+    ("MARKETS:", "Fri close: Nvidia -7.8%; S&P 500 -1.47%, Nasdaq -2.37%."),
+    ("US JOBS:", "Nov payrolls -6,000 vs ~90,000 expected; jobless 4.0%."),
     ("TUNISIA:", "23 migrants dead incl. 4 children; boat sinks, 14 rescued."),
     ("SUDAN:", "UN condemns drone strike on aid guesthouse in Nyala."),
     ("CUBA:", "Leaflets dropped over Havana call for free elections."),
@@ -222,7 +222,7 @@ BRIEFS = [
     ("HORMUZ:", "Iran says 3 tankers hit mines — claim unverified."),
     ("EUROPE:", "ECB chief Lagarde offered Davos chair from ~March 2027."),
     ("UK · NATO:", "UK backs intercepting Russian missiles near allied skies."),
-    ("INDIA:", "Reserve Bank hikes repo rate to 6% on Saturday."),
+    ("GERMANY:", "AfD seeks 1st state premier in Saxony-Anhalt; 3 votes short."),
     ("BALI:", "Asia Forum closes: $194bn pipeline, 30+ deals signed."),
     ("SPORT:", "Chelsea 3-0 Liverpool; Barcelona 4-1 Celta Vigo."),
     ("AUSTRALIA:", "13 named for Perth Test vs New Zealand, coach confirms."),
