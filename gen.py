@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Generator gambar berita satu hari: Sabtu 5 Desember 2026 (1024x1024 JPEG).
 
-Geometri panel: masthead besar, 1 hero, 6 panel besar, strip 18 brief.
-Total 25 cerita. Semua teks diukur dengan font asli dan di-assert muat
+Geometri panel: masthead besar, 1 hero, 6 panel besar, strip 26 brief
+(10 brief 2 baris + 16 brief 1 baris, tipe tetap 20px).
+Total 33 cerita. Semua teks diukur dengan font asli dan di-assert muat
 di kotaknya; render gagal keras bila ada teks meluber.
 """
 from PIL import Image, ImageDraw, ImageFont
@@ -78,7 +79,7 @@ mast = "SATURDAY 5 DECEMBER 2026"
 fm = FB(50)
 assert tw(mast, fm) <= W - 40
 d.text(((W - tw(mast, fm)) / 2, 8), mast, font=fm, fill=WHITE)
-sub = "The world on Saturday 5 December 2026  ·  25 stories  ·  10 regions"
+sub = "The world on Saturday 5 December 2026  ·  33 stories  ·  10 regions"
 fs = FR(21)
 assert tw(sub, fs) <= W - 40
 d.text(((W - tw(sub, fs)) / 2, 60), sub, font=fs, fill=(210, 220, 240))
@@ -204,39 +205,51 @@ for i, (label, head, fact, col, icon) in enumerate(PANELS):
 # ---------------- STRIP ----------------
 SY2 = PY + 2 * PH + GAP + 8
 d.rectangle([16, SY2, 1008, SY2 + 34], fill=NAVY)
-sh = "AROUND THE WORLD — SATURDAY 5 DECEMBER 2026 · 25 stories, 10 regions"
+sh = "AROUND THE WORLD — SATURDAY 5 DECEMBER 2026 · 33 stories, 10 regions"
 fsh = FB(21)
 assert tw(sh, fsh) <= 992 - 20
 d.text((26, SY2 + 6), sh, font=fsh, fill=WHITE)
 
-BRIEFS = [
-    ("DOHA · MI6:", "600,000+ Russian troops killed, MI6 chief says; 1.6m casualties."),
-    ("PAPUA:", "64 dead, 11,100+ displaced after riots, police say."),
-    ("MERCOSUR:", "Lula warns Brazil may strike own trade deals."),
-    ("MARKETS:", "Fri close: Nvidia -7.8%; S&P 500 -1.47%, Nasdaq -2.37%."),
-    ("US JOBS:", "Nov payrolls -6,000 vs ~90,000 expected; jobless 4.0%."),
-    ("TUNISIA:", "23 migrants dead incl. 4 children; boat sinks, 14 rescued."),
-    ("SUDAN:", "UN condemns drone strike on aid guesthouse in Nyala."),
-    ("CUBA:", "Leaflets dropped over Havana call for free elections."),
-    ("YEMEN:", "Houthi attacks on Saudi Arabia; evacuation ordered near Sanaa."),
-    ("HORMUZ:", "Iran says 3 tankers hit mines — claim unverified."),
-    ("EUROPE:", "ECB chief Lagarde offered Davos chair from ~March 2027."),
-    ("UK · NATO:", "UK backs intercepting Russian missiles near allied skies."),
-    ("GERMANY:", "AfD seeks 1st state premier in Saxony-Anhalt; 3 votes short."),
-    ("BALI:", "Asia Forum closes: $194bn pipeline, 30+ deals signed."),
-    ("SPORT:", "Chelsea 3-0 Liverpool; Barcelona 4-1 Celta Vigo."),
-    ("AUSTRALIA:", "13 named for Perth Test vs New Zealand, coach confirms."),
-    ("WASHINGTON:", "Mike Waltz named press secretary from 1 January."),
-    ("CHIPS:", "TSMC adds $100bn US investment; total now $365bn."),
+# Brief per kolom: (prefix, teks, maks baris). Pola kolom 2,1,1,2,1,1,2,1,1,2,1,1,2
+# -> 5 brief 2 baris (210px) + 8 brief 1 baris (168px) = 378px per kolom.
+COL_L = [
+    ("DOHA · MI6:", "600,000+ Russian troops killed, MI6 chief says; 1.6m casualties.", 2),
+    ("MERCOSUR:", "Lula warns Brazil may deal alone.", 1),
+    ("US JOBS:", "Nov payrolls -6,000; jobless 4.0%.", 1),
+    ("GAMBIA:", "1.15m vote by marble as Barrow seeks 3rd term; results Sunday.", 2),
+    ("SUDAN:", "UN slams strike on Nyala aid house.", 1),
+    ("CUBA:", "Leaflets over Havana demand elections.", 1),
+    ("NIGERIA:", "30+ killed, 1,000 homes burnt in Plateau attacks, group says.", 2),
+    ("YEMEN:", "Houthi hits Saudi; Sanaa evacuation.", 1),
+    ("HORMUZ:", "Iran: 3 tankers mined, unverified.", 1),
+    ("LEBANON:", "Hezbollah chief vows protest campaign; 80+ security hurt.", 2),
+    ("EUROPE:", "Lagarde offered Davos chair 2027.", 1),
+    ("UK · NATO:", "Backs downing Russian missiles.", 1),
+    ("MARKETS:", "Fri close: Nvidia -7.8%; S&P 500 -1.47%, Nasdaq -2.37%.", 2),
 ]
-assert len(BRIEFS) == 18
-BY = SY2 + 38; BW = 492; ROWH = 42
+COL_R = [
+    ("CRYPTO:", "Bitcoin under $50,000 first time since 2024; slide deepens Sat.", 2),
+    ("GERMANY:", "AfD seeks 1st premier, 3 short.", 1),
+    ("BELGIUM:", "PM sets Monday coalition talks.", 1),
+    ("TUNISIA:", "23 migrants dead incl. 4 children; boat sinks, 14 rescued.", 2),
+    ("BALI:", "Asia Forum: $194bn pipeline, 30+ deals.", 1),
+    ("SPORT:", "Chelsea 3-0 Liverpool; Barca 4-1 Celta", 1),
+    ("PAPUA:", "64 dead, 11,100+ displaced after riots, police say.", 2),
+    ("US SPORT:", "Utah 34-33 Texas Tech on late TD.", 1),
+    ("WOMEN'S WC:", "Ghana 7-0 PNG, SA 3-0 Uzbek.", 1),
+    ("BANGLADESH:", "Talks open to free 3 hostages; ambush killed 4 guards.", 2),
+    ("JAPAN:", "Bird flu hits Kyushu; 53,000 culled.", 1),
+    ("MEXICO:", "Troops kill 8 gunmen in Sinaloa clash.", 1),
+    ("CHIPS:", "TSMC adds $100bn US investment; total now $365bn.", 2),
+]
+assert len(COL_L) + len(COL_R) == 26
+BY = SY2 + 38; BW = 492; LH = 21; STRIP_H = 378
 fb = FB(20); fr = FR(20)
 
 def word_font(w):
     return fb if any(ch.isdigit() for ch in w) else fr
 
-def wrap_brief(pre, rest, maxw, label):
+def wrap_brief(pre, rest, maxw, maxlines, label):
     """Wrap brief: prefix bold + token berangka bold; lebar diukur per font token."""
     tokens = [(pre + " ", fb)] + [(w + " ", word_font(w)) for w in rest.split()]
     lines, cur, curw = [], [], 0.0
@@ -247,22 +260,25 @@ def wrap_brief(pre, rest, maxw, label):
         else:
             lines.append(cur); cur = [(txt, f)]; curw = wdt
     if cur: lines.append(cur)
-    assert len(lines) <= 2, f"{label}: {len(lines)} baris > 2: {pre} {rest!r}"
+    assert len(lines) <= maxlines, f"{label}: {len(lines)} baris > {maxlines}: {pre} {rest!r}"
     for ln in lines:
         assert sum(tw(t, f) for t, f in ln) <= maxw + 0.5, f"{label}: baris meluber"
     return lines
 
-for i, (pre, rest) in enumerate(BRIEFS):
-    bx = 16 + (i % 2) * (BW + 8); by = BY + (i // 2) * ROWH
-    lines = wrap_brief(pre, rest, BW, f"brief {i}")
-    for li, ln in enumerate(lines):
-        x = bx
-        for txt, f in ln:
-            d.text((x, by + li * 21), txt, font=f, fill=RED if txt.startswith(pre) else INK)
-            x += tw(txt, f)
+for ci, col in enumerate((COL_L, COL_R)):
+    bx = 16 + ci * (BW + 8); by = BY
+    for bi, (pre, rest, ml) in enumerate(col):
+        lines = wrap_brief(pre, rest, BW, ml, f"brief c{ci}#{bi}")
+        for li, ln in enumerate(lines):
+            x = bx
+            for txt, f in ln:
+                d.text((x, by + li * LH), txt, font=f, fill=RED if txt.startswith(pre) else INK)
+                x += tw(txt, f)
+        by += len(lines) * LH
+    assert by - BY <= STRIP_H, f"kolom {ci} meluber bawah: {by - BY}px > {STRIP_H}"
 
 # ---------------- FOOTER ----------------
-fy = BY + 9 * ROWH + 4
+fy = BY + STRIP_H + 4
 assert fy + 18 <= H - 4, f"footer meluber: {fy}"
 foot = "Sources, 5 Dec 2026: AP · Reuters · AFP · CCTV/Xinhua · CNSA/SpaceNews · BLS · Gov. of Pakistan · UN/WMO · Al Jazeera"
 ff3 = FR(15)
